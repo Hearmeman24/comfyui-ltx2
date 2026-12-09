@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "sets": [
+    {
+      "folder": ".",
+      "label": "LTX 2.3",
+      "description": "One combined text/image-to-video graph, motion tracking, Face-ID and Director."
+    },
+    {
+      "folder": "LTX2.5",
+      "label": "LTX 2.5",
+      "description": "Separate text-to-video and image-to-video graphs. Added only after the access check passes."
+    }
+  ],
+  "environment": {
+    "download_ltx23": {
+      "description": "LTX 2.3 is already enabled. Leave unchanged, or set false if you do not want the 2.3 set."
+    },
+    "download_ltx25": {
+      "description": "Change false to true for LTX 2.5. Accept its model licence and add HF_TOKEN before deploying; failed access checks skip its models and workflows."
+    }
+  },
+  "extraEnvironment": [
+    {
+      "title": "Model selection",
+      "variables": [
+        {
+          "name": "disable_ic_loras",
+          "defaultValue": "false",
+          "description": "Change to true to skip the IC LoRA collection. This switch is independent of the model-family flags; gated files also need an authorised HF_TOKEN."
+        }
+      ]
+    },
+    {
+      "title": "Model access",
+      "variables": [
+        {
+          "name": "HF_TOKEN",
+          "defaultValue": "empty",
+          "description": "Hugging Face read token from an account that has accepted the licences for LTX 2.5 and any gated IC LoRAs you want."
+        }
+      ]
+    },
+    {
+      "title": "CivitAI downloads",
+      "variables": [
+        {
+          "name": "CIVITAI_TOKEN",
+          "defaultValue": "empty",
+          "description": "Your CivitAI API token. Add it if you want to download your own LoRAs or checkpoints."
+        },
+        {
+          "name": "CIVITAI_LORAS",
+          "defaultValue": "empty",
+          "description": "Comma-separated LoRA model-version IDs to download into models/loras. Replace any replace_with_ids placeholder with your IDs."
+        },
+        {
+          "name": "CIVITAI_CHECKPOINTS",
+          "defaultValue": "empty",
+          "description": "Comma-separated checkpoint model-version IDs to download into models/checkpoints. Leave empty if you do not need any."
+        }
+      ]
+    }
+  ]
+}
